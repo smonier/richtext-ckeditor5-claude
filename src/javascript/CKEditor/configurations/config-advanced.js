@@ -4,9 +4,11 @@ export const advancedConfig = {
     ...completeConfig,
     toolbar: {
         items: [
+            'claudeAI',
+            '|',
             'undo',
             'redo',
-            'sourceEditing',
+            'sourceEditingEnhanced',
             'showBlocks',
             'fullScreen',
             '|',

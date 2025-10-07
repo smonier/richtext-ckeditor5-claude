@@ -1,0 +1,152 @@
+/* Styles pour le plugin Claude AI */
+.ck-claude-ai-loading {
+    position: relative;
+    opacity: 0.7;
+}
+
+.ck-claude-ai-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 1000;
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiIHN0cm9rZT0iI0ZGNkIzNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjYwIDYwIj4KPGF0dHJpYnV0ZSBuYW1lPSJzdHJva2UtZGFzaG9mZnNldCIgdmFsdWVzPSIwOzEyMCI+CjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0icm90YXRlIiB2YWx1ZXM9IjAgMTIgMTI7MzYwIDEyIDEyIiBkdXI9IjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgo8L2NpcmNsZT4KPC9zdmc+');
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Styles pour les boutons Claude AI avec nouvelle icône */
+.ck-button.ck-claude-ai-button {
+    background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.ck-button.ck-claude-ai-button:hover {
+    background: linear-gradient(135deg, #E55A2B 0%, #E8831A 100%);
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+}
+
+.ck-button.ck-claude-ai-button .ck-button__icon {
+    filter: none; /* Conserver les couleurs originales de l'icône */
+}
+
+/* Styles pour le dropdown Claude AI */
+.ck-dropdown.ck-claude-ai-dropdown .ck-dropdown__button {
+    background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.ck-dropdown.ck-claude-ai-dropdown .ck-dropdown__button:hover {
+    background: linear-gradient(135deg, #E55A2B 0%, #E8831A 100%);
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+}
+
+.ck-dropdown.ck-claude-ai-dropdown .ck-dropdown__button .ck-button__icon {
+    filter: none; /* Conserver les couleurs originales de l'icône Claude AI */
+}
+
+/* Styles pour le panel du dropdown Claude AI */
+.ck-dropdown.ck-claude-ai-dropdown .ck-dropdown__panel {
+    min-width: 220px;
+    max-width: 300px;
+    max-height: 300px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #c4c4c4;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 2px;
+}
+
+/* Styles pour les éléments de liste du dropdown */
+.ck-dropdown.ck-claude-ai-dropdown .ck-list-item-button,
+.ck-dropdown.ck-claude-ai-dropdown .ck-button.ck-list-item-button {
+    width: 100%;
+    display: block;
+    padding: 8px 12px;
+    margin: 0;
+    border: none;
+    background: white;
+    color: #333;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-radius: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ck-dropdown.ck-claude-ai-dropdown .ck-list-item-button:hover,
+.ck-dropdown.ck-claude-ai-dropdown .ck-button.ck-list-item-button:hover {
+    background: #f0f0f0;
+    color: #000;
+}
+
+.ck-dropdown.ck-claude-ai-dropdown .ck-list-item-button:focus,
+.ck-dropdown.ck-claude-ai-dropdown .ck-button.ck-list-item-button:focus {
+    background: #e6f3ff;
+    color: #000;
+    outline: none;
+}
+
+/* Styles pour séparer visuellement les actions */
+.ck-dropdown.ck-claude-ai-dropdown .ck-list-item-button:not(:last-child),
+.ck-dropdown.ck-claude-ai-dropdown .ck-button.ck-list-item-button:not(:last-child) {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Style spécial pour l'action "Prompt personnalisé" */
+.ck-dropdown.ck-claude-ai-dropdown .ck-list-item-button:last-child,
+.ck-dropdown.ck-claude-ai-dropdown .ck-button.ck-list-item-button:last-child {
+    border-top: 2px solid #e0e0e0;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+/* Styles spéciaux pour l'icône Claude AI */
+.ck-button__icon svg [id="claudeGradient"] stop {
+    stop-color: inherit;
+}
+
+/* Animation pour indiquer le traitement AI */
+@keyframes ai-pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.ck-editor__ai-processing {
+    animation: ai-pulse 1.5s ease-in-out infinite;
+}
+
+/* Amélioration de l'apparence des icônes Claude AI */
+.ck-button__icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.ck-dropdown__button .ck-button__icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Correction pour assurer la visibilité complète du dropdown */
+.ck-dropdown.ck-claude-ai-dropdown.ck-dropdown_open .ck-dropdown__panel {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}

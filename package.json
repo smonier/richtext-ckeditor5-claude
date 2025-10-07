@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "license": "SEE LICENSE IN LICENSE.md",
   "scripts": {
-    "build": "yarn webpack",
-    "build:nolint": "yarn webpack",
+    "build": "yarn webpack --mode=production",
+    "build:nolint": "yarn webpack --mode=production",
     "dev": "yarn webpack --watch",
     "webpack": "node --max_old_space_size=2048 ./node_modules/webpack/bin/webpack.js",
     "watch": "yarn webpack --watch",
@@ -26,6 +26,7 @@
     }
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.65.0",
     "@apollo/client": "^3.13.6",
     "@ckeditor/ckeditor5-react": "^9.5.0",
     "@ckeditor/ckeditor5-theme-lark": "^45.2.1",

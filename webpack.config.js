@@ -19,7 +19,10 @@ const getModuleFederationConfig = require('@jahia/webpack-config/getModuleFedera
 const packageJson = require('./package.json');
 require('dotenv').config({ path: './.env' });
 
-console.log('Building with CKEditor license:', process.env.CKEDITOR_PRODUCTIVITY_LICENSE ? 'Available' : 'Not found');
+console.log('Building with CKEditor license:', process.env.CKEDITOR_PRODUCTIVITY_LICENSE ? 'Production License Active' : 'Not found');
+console.log('Environment:', process.env.NODE_ENV || 'production');
+console.log('Anthropic API:', process.env.ANTHROPIC_API_KEY ? 'Configured' : 'Not configured');
+
 module.exports = (env, argv) => {
     let _argv = argv || {};
 
@@ -154,10 +157,13 @@ module.exports = (env, argv) => {
                 raw: true
             }),
             new webpack.DefinePlugin({
-                CKEDITOR_PRODUCTIVITY_LICENSE: JSON.stringify(process.env.CKEDITOR_PRODUCTIVITY_LICENSE)
+                CKEDITOR_PRODUCTIVITY_LICENSE: JSON.stringify(process.env.CKEDITOR_PRODUCTIVITY_LICENSE),
+                ANTHROPIC_API_KEY: JSON.stringify(process.env.ANTHROPIC_API_KEY),
+                NODE_ENV: JSON.stringify(process.env.NODE_ENV || 'production'),
+                DEVELOPMENT_MODE: JSON.stringify(false)
             })
         ],
-        mode: _argv.mode ?  _argv.mode : 'development',
+        mode: _argv.mode ?  _argv.mode : 'production',
     };
 
     config.devtool = (_argv.mode === 'production') ? 'source-map' : 'eval-source-map';

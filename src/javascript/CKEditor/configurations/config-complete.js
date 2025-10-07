@@ -4,6 +4,8 @@ export const completeConfig = {
     plugins,
     toolbar: {
         items: [
+            'claudeAI',
+            '|',
             'undo',
             'redo',
             'sourceEditingEnhanced',

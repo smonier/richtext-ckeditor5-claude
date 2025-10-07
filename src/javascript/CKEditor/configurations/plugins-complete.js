@@ -33,8 +33,10 @@ import {
     ListProperties,
     Paragraph,
     PasteFromOffice,
+    PendingActions,
     RemoveFormat,
     ShowBlocks,
+    SourceEditing,
     SpecialCharacters,
     SpecialCharactersEssentials,
     Strikethrough,
@@ -49,7 +51,7 @@ import {
 } from 'ckeditor5';
 import {CaseChange, Template, SourceEditingEnhanced, PasteFromOfficeEnhanced} from 'ckeditor5-premium-features';
 import {Picker, InsertJahiaImage, JahiaLinkProvider, JahiaUpload} from '~/CKEditor/Picker';
-import {ImageStyleEmbed} from '~/CKEditor/plugins';
+import {ImageStyleEmbed, ClaudeAI} from '~/CKEditor/plugins';
 
 export const plugins = [
     Alignment,
@@ -58,11 +60,10 @@ export const plugins = [
     Bold,
     Bookmark,
     CaseChange,
+    ClaudeAI,
     Clipboard,
     Code,
     CodeBlock,
-    List,
-    ListProperties,
     Essentials,
     FindAndReplace,
     FontBackgroundColor,
@@ -90,9 +91,11 @@ export const plugins = [
     Link,
     LinkImage,
     List,
+    ListProperties,
     Paragraph,
     PasteFromOffice,
     PasteFromOfficeEnhanced,
+    PendingActions,
     Picker,
     RemoveFormat,
     SourceEditingEnhanced,
