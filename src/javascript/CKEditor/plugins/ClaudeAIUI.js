@@ -8,11 +8,21 @@ export default class ClaudeAIUI extends Plugin {
 
     init() {
         const editor = this.editor;
-        const t = editor.t;
-        this.config = getClaudeAIConfig();
 
-        // Créer uniquement le dropdown principal Claude AI
-        this._createMainDropdown(editor, t);
+        // Attendre que la fonction claudeT soit disponible
+        const waitForTranslation = () => {
+            if (editor.claudeT) {
+                console.log('ClaudeAIUI: claudeT function found, proceeding with initialization');
+                const t = editor.claudeT;
+                this.config = getClaudeAIConfig();
+                this._createMainDropdown(editor, t);
+            } else {
+                console.log('ClaudeAIUI: claudeT function not found, retrying in 10ms');
+                setTimeout(waitForTranslation, 10);
+            }
+        };
+
+        waitForTranslation();
     }
 
     _createMainDropdown(editor, t) {
@@ -28,15 +38,25 @@ export default class ClaudeAIUI extends Plugin {
                 class: 'ck-claude-ai-dropdown'
             });
 
-            // Actions disponibles
+            console.log('ClaudeAIUI: Creating dropdown with translations:');
+            console.log('  - Button label:', t('Claude AI'));
+            console.log('  - Button tooltip:', t('AI Assistance Via Claude'));
+
+            // Actions disponibles avec clés de traduction
             const actions = [
-                { key: 'improve', label: 'Améliorer le texte', tooltip: 'Améliorer le texte sélectionné avec Claude AI' },
-                { key: 'summarize', label: 'Résumer', tooltip: 'Créer un résumé du texte sélectionné' },
-                { key: 'translate', label: 'Traduire en français', tooltip: 'Traduire le texte sélectionné en français' },
-                { key: 'grammar', label: 'Corriger la grammaire', tooltip: 'Corriger la grammaire et l\'orthographe' },
-                { key: 'expand', label: 'Développer le texte', tooltip: 'Développer et enrichir le texte' },
-                { key: 'custom', label: 'Prompt personnalisé', tooltip: 'Utiliser un prompt personnalisé' }
+                { key: 'improve', label: 'Improve text', tooltip: 'Improve the selected text with Claude AI' },
+                { key: 'summarize', label: 'Summarize', tooltip: 'Create a summary of the selected text' },
+                { key: 'translate', label: 'Translate to French', tooltip: 'Translate the selected text to French' },
+                { key: 'grammar', label: 'Correct grammar', tooltip: 'Correct grammar and spelling' },
+                { key: 'expand', label: 'Expand text', tooltip: 'Develop and enrich the text' },
+                { key: 'custom', label: 'Custom prompt', tooltip: 'Use a custom prompt' }
             ];
+
+            // Log des traductions pour les actions
+            console.log('ClaudeAIUI: Dropdown actions with translations:');
+            actions.forEach(action => {
+                console.log(`  - ${action.key}: "${action.label}" -> "${t(action.label)}"`);
+            });
 
             // Créer le contenu du dropdown manuellement
             dropdownView.on('change:isOpen', () => {
@@ -71,9 +91,14 @@ export default class ClaudeAIUI extends Plugin {
         actions.forEach(action => {
             const buttonView = new ButtonView(locale);
 
+            const translatedLabel = t(action.label);
+            const translatedTooltip = t(action.tooltip);
+
+            console.log(`ClaudeAIUI: Creating button for ${action.key}: "${action.label}" -> "${translatedLabel}"`);
+
             buttonView.set({
-                label: t(action.label),
-                tooltip: t(action.tooltip),
+                label: translatedLabel,
+                tooltip: translatedTooltip,
                 withText: true,
                 class: 'ck-button ck-list-item-button'
             });
@@ -83,7 +108,7 @@ export default class ClaudeAIUI extends Plugin {
                 const command = editor.commands.get('claudeAI');
 
                 if (action.key === 'custom') {
-                    this._showCustomPromptDialog();
+                    this._showCustomPromptDialog(t);
                 } else {
                     if (command) {
                         command.execute({ action: action.key });
@@ -185,13 +210,13 @@ export default class ClaudeAIUI extends Plugin {
         return listView;
     }
 
-    _showCustomPromptDialog() {
+    _showCustomPromptDialog(t) {
         const editor = this.editor;
         const selectedText = this._getSelectedText();
 
         const prompt = window.prompt(
-            'Entrez votre instruction pour Claude AI:\n\n' +
-            (selectedText ? `Texte sélectionné: "${selectedText.substring(0, 100)}${selectedText.length > 100 ? '...' : ''}"` : 'Aucun texte sélectionné'),
+            t('Custom prompt') + ':\n\n' +
+            (selectedText ? `${t('Selected text')}: "${selectedText.substring(0, 100)}${selectedText.length > 100 ? '...' : ''}"` : t('No text selected')),
             ''
         );
 
@@ -200,7 +225,7 @@ export default class ClaudeAIUI extends Plugin {
             if (command) {
                 command.execute({
                     action: 'custom',
-                    prompt: prompt
+                    customPrompt: prompt
                 });
             }
         }
@@ -214,15 +239,16 @@ export default class ClaudeAIUI extends Plugin {
             return '';
         }
 
-        let text = '';
+        let selectedText = '';
         for (const range of selection.getRanges()) {
-            for (const item of range.getItems()) {
-                if (item.is('$text') || item.is('$textProxy')) {
-                    text += item.data;
+            for (const item of range.getWalker()) {
+                if (item.type === 'text') {
+                    selectedText += item.item.data;
                 }
             }
         }
-        return text.trim();
+
+        return selectedText.trim();
     }
 
     _getAIIcon() {

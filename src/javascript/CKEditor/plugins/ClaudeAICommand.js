@@ -7,6 +7,8 @@ class ClaudeAICommand extends Command {
         super(editor);
         this.anthropic = null;
         this.config = getClaudeAIConfig();
+        // Utiliser notre fonction de traduction personnalisée
+        this.t = editor.claudeT || editor.t;
         this._initializeAnthropic();
     }
 
@@ -21,10 +23,10 @@ class ClaudeAICommand extends Command {
     }
 
     execute(options = {}) {
-        const { prompt, action = 'improve' } = options;
+        const { prompt, action = 'improve', customPrompt } = options;
 
         if (!this.anthropic) {
-            this._showError('Clé API Anthropic non configurée');
+            this._showError(this.t('Anthropic API key not configured. Please set ANTHROPIC_API_KEY.'));
             return;
         }
 
@@ -37,12 +39,12 @@ class ClaudeAICommand extends Command {
             return;
         }
 
-        if (!selectedText && !prompt && action !== 'custom') {
-            this._showError('Veuillez sélectionner du texte ou fournir un prompt');
+        if (!selectedText && !customPrompt && action !== 'custom') {
+            this._showError(this.t('Please select some text to use Claude AI.'));
             return;
         }
 
-        this._processWithClaude(selectedText, prompt, action);
+        this._processWithClaude(selectedText, customPrompt || prompt, action);
     }
 
     refresh() {
@@ -120,7 +122,7 @@ class ClaudeAICommand extends Command {
             });
 
             this._hideLoadingState();
-            this._showSuccess(`Texte ${action === 'improve' ? 'amélioré' : 'traité'} avec succès`);
+            this._showSuccess(`${this.t('Processing with Claude AI...')} ${this.t('Complete')}`);
 
         } catch (error) {
             console.error('Erreur lors de l\'appel à Claude AI:', error);
@@ -140,6 +142,9 @@ class ClaudeAICommand extends Command {
         // Ajouter une classe CSS pour indiquer le chargement
         const editor = this.editor;
         editor.ui.view.element.classList.add('ck-claude-ai-loading');
+
+        // Afficher le message de chargement
+        console.log(this.t('Processing with Claude AI...'));
     }
 
     _hideLoadingState() {
@@ -149,8 +154,12 @@ class ClaudeAICommand extends Command {
 
     _showError(message) {
         // Afficher une notification d'erreur
-        console.error(message);
-        // TODO: Implémenter une notification utilisateur appropriée
+        console.error('Claude AI Error:', message);
+
+        // TODO: Implémenter une notification d'erreur appropriée
+        if (this.config.ui.showStatusNotifications) {
+            alert(message);
+        }
     }
 }
 
